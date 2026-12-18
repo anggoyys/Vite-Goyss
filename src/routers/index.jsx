@@ -2,6 +2,7 @@ import { createBrowserRouter, redirect } from 'react-router'
 
 import PublicLayout from '../layouts/PublicLayout'
 import ProtectedLayout from '../layouts/ProtectedLayout'
+import http from '../utils/http'
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,13 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/home",
+        loader: async () => {
+          const response = await http.get('/fakultas')
+
+          console.log(response.data)
+
+          return response.data.data
+        },
         lazy: async () => {
           const module = await import('../pages/home/Home')
 
